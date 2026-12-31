@@ -105,7 +105,7 @@ class LiveSession(private val key: String, private val personality: String, priv
         playback.shutdownNow()
         try { player?.release() } catch (_: Exception) {}
         socket?.close(1000, "Session ended")
-        client.dispatcher().cancelAll()
-        client.dispatcher().executorService().shutdown()
+        client.dispatcher.cancelAll()
+        client.dispatcher.executorService.shutdown()
     }
 }
