@@ -16,7 +16,6 @@ jobs:
           java-version: '17'
       - name: Extract V8 source
         run: |
-          unzip -o SLORA_Android_Source_v8.zip
           test -f app/build.gradle.kts
           git restore .github/workflows/android.yml
       - name: Commit extracted source to repository root
