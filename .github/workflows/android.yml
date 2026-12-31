@@ -32,7 +32,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - name: Configure installed Android SDK\n        run: echo \"ANDROID_HOME=$ANDROID_HOME\" >> $GITHUB_ENV
+      - name: Check installed Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/cmdline-tools"
       - run: gradle assembleDebug --stacktrace
       - run: |
           mkdir -p release
