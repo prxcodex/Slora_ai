@@ -18,6 +18,17 @@ jobs:
         run: |
           unzip -o SLORA_Android_Source_v8.zip
           test -f app/build.gradle.kts
+          git restore .github/workflows/android.yml
+      - name: Commit extracted source to repository root
+        if: github.event_name == 'push' && !contains(github.event.head_commit.message, '[slora-root]')
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add README.md app build.gradle.kts gradle.properties settings.gradle.kts
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add extracted SLORA V8 source [slora-root]'
+            git push origin HEAD:main
+          fi
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
