@@ -231,7 +231,7 @@ suspend fun streamGemini(key: String, personality: String, history: List<Msg>, a
             }
         }
     }
-    try { task.join() } finally { call.cancel(); client.dispatcher().executorService().shutdown() }
+    try { task.join() } finally { call.cancel(); client.dispatcher.executorService.shutdown() }
 }
 
 
