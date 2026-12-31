@@ -14,11 +14,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Extract source ZIP
+      - name: Extract V8 source
         run: |
-          if [ -f SLORA_Android_Source_v3.zip ]; then
-            unzip -o SLORA_Android_Source_v3.zip
-          fi
+          unzip -o SLORA_Android_Source_v8.zip
           test -f app/build.gradle.kts
       - uses: gradle/actions/setup-gradle@v4
         with:
